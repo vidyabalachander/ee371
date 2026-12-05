@@ -1,0 +1,38 @@
+module userInput (clk, reset, B, P);
+	input logic clk, reset;
+	input logic B; // button, B=1 if user presses, B=0 if user doesn't press
+	output logic P; //pressed
+	
+	enum {none, pressed, held} ps, ns;
+	
+	always_comb begin
+		ns = ps;
+		
+			case (ps)
+				none: begin
+					if (B)	ns = pressed;
+					else		ns = ps;
+				end
+            pressed: begin
+					if (B)	ns = held;
+					else		ns = none;
+            end
+            held: begin
+					if (B)	ns = ps;
+					else 		ns = none;
+            end
+				
+				default: ns = ps;
+         endcase
+	end
+	
+	always_ff @(posedge clk) begin
+		if (reset)
+			ps <= none;
+		else
+			ps <= ns;
+	end
+	
+	assign P = (ps == pressed);
+	 
+endmodule // user_input

@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE1_SoC
-Thu Dec 03 13:38:40 2026
+Thu Dec 03 16:29:24 2026
 Quartus Prime Version 17.0.0 Build 595 04/25/2017 SJ Lite Edition
 
 
@@ -14,20 +14,22 @@ Quartus Prime Version 17.0.0 Build 595 04/25/2017 SJ Lite Edition
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
   8. Analysis & Synthesis IP Cores Summary
-  9. Registers Removed During Synthesis
- 10. Removed Registers Triggering Further Register Optimizations
- 11. General Register Statistics
- 12. Multiplexer Restructuring Statistics (Restructuring Performed)
- 13. Parameter Settings for User Entity Instance: video_driver:v1
- 14. Parameter Settings for User Entity Instance: video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst|altera_pll:altera_pll_i
- 15. Parameter Settings for User Entity Instance: video_driver:v1|altera_up_avalon_video_vga_timing:video
- 16. Port Connectivity Checks: "video_driver:v1|altera_up_avalon_video_vga_timing:video"
- 17. Port Connectivity Checks: "video_driver:v1|CLOCK25_PLL:c25_gen"
- 18. Port Connectivity Checks: "video_driver:v1"
- 19. Post-Synthesis Netlist Statistics for Top Partition
- 20. Elapsed Time Per Partition
- 21. Analysis & Synthesis Messages
- 22. Analysis & Synthesis Suppressed Messages
+  9. State Machine - |DE1_SoC|game_fsm:controller|ps
+ 10. Registers Removed During Synthesis
+ 11. Removed Registers Triggering Further Register Optimizations
+ 12. General Register Statistics
+ 13. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 14. Parameter Settings for User Entity Instance: video_driver:v1
+ 15. Parameter Settings for User Entity Instance: video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst|altera_pll:altera_pll_i
+ 16. Parameter Settings for User Entity Instance: video_driver:v1|altera_up_avalon_video_vga_timing:video
+ 17. Port Connectivity Checks: "video_driver:v1|altera_up_avalon_video_vga_timing:video"
+ 18. Port Connectivity Checks: "video_driver:v1|CLOCK25_PLL:c25_gen"
+ 19. Port Connectivity Checks: "video_driver:v1"
+ 20. Port Connectivity Checks: "game_fsm:controller"
+ 21. Post-Synthesis Netlist Statistics for Top Partition
+ 22. Elapsed Time Per Partition
+ 23. Analysis & Synthesis Messages
+ 24. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -54,13 +56,13 @@ agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                  ;
 +---------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Thu Dec 03 13:38:40 2026       ;
+; Analysis & Synthesis Status     ; Successful - Thu Dec 03 16:29:24 2026       ;
 ; Quartus Prime Version           ; 17.0.0 Build 595 04/25/2017 SJ Lite Edition ;
 ; Revision Name                   ; DE1_SoC                                     ;
 ; Top-level Entity Name           ; DE1_SoC                                     ;
 ; Family                          ; Cyclone V                                   ;
 ; Logic utilization (in ALMs)     ; N/A                                         ;
-; Total registers                 ; 158                                         ;
+; Total registers                 ; 95                                          ;
 ; Total pins                      ; 96                                          ;
 ; Total virtual pins              ; 0                                           ;
 ; Total block memory bits         ; 0                                           ;
@@ -174,8 +176,7 @@ agreement for further details.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.0%      ;
-;     Processors 3-8         ;   0.0%      ;
+;     Processors 2-8         ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -189,6 +190,9 @@ agreement for further details.
 ; DE1_SoC.sv                          ; yes             ; User SystemVerilog HDL File  ; C:/Users/balac/Projects/EE371/labs/ee371/final/DE1_SoC.sv                          ;             ;
 ; CLOCK25_PLL.v                       ; yes             ; User Wizard-Generated File   ; C:/Users/balac/Projects/EE371/labs/ee371/final/CLOCK25_PLL.v                       ; CLOCK25_PLL ;
 ; CLOCK25_PLL/CLOCK25_PLL_0002.v      ; yes             ; User Verilog HDL File        ; C:/Users/balac/Projects/EE371/labs/ee371/final/CLOCK25_PLL/CLOCK25_PLL_0002.v      ; CLOCK25_PLL ;
+; series_ff.sv                        ; yes             ; User SystemVerilog HDL File  ; C:/Users/balac/Projects/EE371/labs/ee371/final/series_ff.sv                        ;             ;
+; user_input.sv                       ; yes             ; User SystemVerilog HDL File  ; C:/Users/balac/Projects/EE371/labs/ee371/final/user_input.sv                       ;             ;
+; game_fsm.sv                         ; yes             ; User SystemVerilog HDL File  ; C:/Users/balac/Projects/EE371/labs/ee371/final/game_fsm.sv                         ;             ;
 ; altera_pll.v                        ; yes             ; Megafunction                 ; c:/intelfpga_lite/17.0/quartus/libraries/megafunctions/altera_pll.v                ;             ;
 +-------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+-------------+
 
@@ -198,16 +202,16 @@ agreement for further details.
 +---------------------------------------------+--------------------------------------------------------------------------------------------------------------+
 ; Resource                                    ; Usage                                                                                                        ;
 +---------------------------------------------+--------------------------------------------------------------------------------------------------------------+
-; Estimate of Logic utilization (ALMs needed) ; 87                                                                                                           ;
+; Estimate of Logic utilization (ALMs needed) ; 58                                                                                                           ;
 ;                                             ;                                                                                                              ;
-; Combinational ALUT usage for logic          ; 107                                                                                                          ;
+; Combinational ALUT usage for logic          ; 104                                                                                                          ;
 ;     -- 7 input functions                    ; 0                                                                                                            ;
-;     -- 6 input functions                    ; 8                                                                                                            ;
-;     -- 5 input functions                    ; 8                                                                                                            ;
-;     -- 4 input functions                    ; 6                                                                                                            ;
-;     -- <=3 input functions                  ; 85                                                                                                           ;
+;     -- 6 input functions                    ; 6                                                                                                            ;
+;     -- 5 input functions                    ; 10                                                                                                           ;
+;     -- 4 input functions                    ; 10                                                                                                           ;
+;     -- <=3 input functions                  ; 78                                                                                                           ;
 ;                                             ;                                                                                                              ;
-; Dedicated logic registers                   ; 158                                                                                                          ;
+; Dedicated logic registers                   ; 95                                                                                                           ;
 ;                                             ;                                                                                                              ;
 ; I/O pins                                    ; 96                                                                                                           ;
 ;                                             ;                                                                                                              ;
@@ -217,9 +221,9 @@ agreement for further details.
 ;     -- PLLs                                 ; 1                                                                                                            ;
 ;                                             ;                                                                                                              ;
 ; Maximum fan-out node                        ; video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst|altera_pll:altera_pll_i|outclk_wire[0] ;
-; Maximum fan-out                             ; 136                                                                                                          ;
-; Total fan-out                               ; 882                                                                                                          ;
-; Average fan-out                             ; 1.93                                                                                                         ;
+; Maximum fan-out                             ; 96                                                                                                           ;
+; Total fan-out                               ; 696                                                                                                          ;
+; Average fan-out                             ; 1.78                                                                                                         ;
 +---------------------------------------------+--------------------------------------------------------------------------------------------------------------+
 
 
@@ -228,12 +232,12 @@ agreement for further details.
 +-------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------------+-----------------------------------+--------------+
 ; Compilation Hierarchy Node                      ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                    ; Entity Name                       ; Library Name ;
 +-------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------------+-----------------------------------+--------------+
-; |DE1_SoC                                        ; 107 (0)             ; 158 (24)                  ; 0                 ; 0          ; 96   ; 0            ; |DE1_SoC                                                                                               ; DE1_SoC                           ; work         ;
-;    |video_driver:v1|                            ; 107 (68)            ; 134 (79)                  ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1                                                                               ; video_driver                      ; work         ;
+; |DE1_SoC                                        ; 104 (2)             ; 95 (1)                    ; 0                 ; 0          ; 96   ; 0            ; |DE1_SoC                                                                                               ; DE1_SoC                           ; work         ;
+;    |video_driver:v1|                            ; 102 (56)            ; 94 (39)                   ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1                                                                               ; video_driver                      ; work         ;
 ;       |CLOCK25_PLL:c25_gen|                     ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1|CLOCK25_PLL:c25_gen                                                           ; CLOCK25_PLL                       ; CLOCK25_PLL  ;
 ;          |CLOCK25_PLL_0002:clock25_pll_inst|    ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst                         ; CLOCK25_PLL_0002                  ; CLOCK25_PLL  ;
 ;             |altera_pll:altera_pll_i|           ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst|altera_pll:altera_pll_i ; altera_pll                        ; work         ;
-;       |altera_up_avalon_video_vga_timing:video| ; 39 (39)             ; 55 (55)                   ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1|altera_up_avalon_video_vga_timing:video                                       ; altera_up_avalon_video_vga_timing ; work         ;
+;       |altera_up_avalon_video_vga_timing:video| ; 46 (46)             ; 55 (55)                   ; 0                 ; 0          ; 0    ; 0            ; |DE1_SoC|video_driver:v1|altera_up_avalon_video_vga_timing:video                                       ; altera_up_avalon_video_vga_timing ; work         ;
 +-------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------------------------------------------------------------+-----------------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -247,24 +251,48 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +--------+--------------+---------+--------------+--------------+----------------------------------------------+-----------------+
 
 
-+------------------------------------------------------------+
-; Registers Removed During Synthesis                         ;
-+---------------------------------------+--------------------+
-; Register name                         ; Reason for Removal ;
-+---------------------------------------+--------------------+
-; video_driver:v1|x[8,9]                ; Lost fanout        ;
-; video_driver:v1|y[8]                  ; Lost fanout        ;
-; Total Number of Removed Registers = 3 ;                    ;
-+---------------------------------------+--------------------+
+Encoding Type:  User-Encoded
++-------------------------------------------------+
+; State Machine - |DE1_SoC|game_fsm:controller|ps ;
++---------+------+--------------------------------+
+; Name    ; ps~3 ; ps~2                           ;
++---------+------+--------------------------------+
+; ps.home ; 0    ; 0                              ;
+; ps.play ; 0    ; 1                              ;
+; ps.done ; 1    ; 0                              ;
++---------+------+--------------------------------+
 
 
-+------------------------------------------------------------------------------------+
-; Removed Registers Triggering Further Register Optimizations                        ;
-+----------------------+--------------------+----------------------------------------+
-; Register name        ; Reason for Removal ; Registers Removed due to This Register ;
-+----------------------+--------------------+----------------------------------------+
-; video_driver:v1|x[9] ; Lost Fanouts       ; video_driver:v1|x[8]                   ;
-+----------------------+--------------------+----------------------------------------+
++---------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                              ;
++----------------------------------------+----------------------------------------+
+; Register name                          ; Reason for Removal                     ;
++----------------------------------------+----------------------------------------+
+; user_input:debounce|ps[2..31]          ; Stuck at GND due to stuck port data_in ;
+; r[0..7]                                ; Merged with b[2]                       ;
+; g[0..7]                                ; Merged with b[2]                       ;
+; b[0,1,3..7]                            ; Merged with b[2]                       ;
+; video_driver:v1|bout[1..7]             ; Merged with video_driver:v1|bout[0]    ;
+; video_driver:v1|gout[0..7]             ; Merged with video_driver:v1|bout[0]    ;
+; video_driver:v1|rout[0..7]             ; Merged with video_driver:v1|bout[0]    ;
+; user_input:debounce|ps[0,1]            ; Lost fanout                            ;
+; series_ff:sync_key|q                   ; Lost fanout                            ;
+; series_ff:sync_key|q1                  ; Lost fanout                            ;
+; game_fsm:controller|ps~2               ; Lost fanout                            ;
+; game_fsm:controller|ps~3               ; Lost fanout                            ;
+; Total Number of Removed Registers = 82 ;                                        ;
++----------------------------------------+----------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                         ;
++---------------------------+---------------------------+---------------------------------------------+
+; Register name             ; Reason for Removal        ; Registers Removed due to This Register      ;
++---------------------------+---------------------------+---------------------------------------------+
+; user_input:debounce|ps[3] ; Stuck at GND              ; series_ff:sync_key|q, series_ff:sync_key|q1 ;
+;                           ; due to stuck port data_in ;                                             ;
+; user_input:debounce|ps[1] ; Lost Fanouts              ; user_input:debounce|ps[0]                   ;
++---------------------------+---------------------------+---------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -272,27 +300,29 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 158   ;
-; Number of registers using Synchronous Clear  ; 113   ;
-; Number of registers using Synchronous Load   ; 9     ;
+; Total registers                              ; 95    ;
+; Number of registers using Synchronous Clear  ; 60    ;
+; Number of registers using Synchronous Load   ; 3     ;
 ; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 44    ;
+; Number of registers using Clock Enable       ; 38    ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                               ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output     ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------+
-; 3:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |DE1_SoC|video_driver:v1|yt[7] ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|x[0]  ;
-; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|xd[0] ;
-; 5:1                ; 9 bits    ; 27 LEs        ; 0 LEs                ; 27 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|y[2]  ;
-; 5:1                ; 9 bits    ; 27 LEs        ; 0 LEs                ; 27 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|yd[0] ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------+
+; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|altera_up_avalon_video_vga_timing:video|pixel_counter[1] ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|xt[0]                                                    ;
+; 4:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |DE1_SoC|video_driver:v1|yt[3]                                                    ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|altera_up_avalon_video_vga_timing:video|line_counter[9]  ;
+; 6:1                ; 9 bits    ; 36 LEs        ; 0 LEs                ; 36 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|y[7]                                                     ;
+; 6:1                ; 9 bits    ; 36 LEs        ; 0 LEs                ; 36 LEs                 ; Yes        ; |DE1_SoC|video_driver:v1|yd[8]                                                    ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |DE1_SoC|game_fsm:controller|ps                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------+
 
 
 +--------------------------------------------------------------+
@@ -605,15 +635,23 @@ Note: In order to hide this table in the UI and the text report file, please set
 +--------+--------+----------+-------------------------------------------------------------------------------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "video_driver:v1"                                                                       ;
-+---------+--------+----------+-------------------------------------------------------------------------------------+
-; Port    ; Type   ; Severity ; Details                                                                             ;
-+---------+--------+----------+-------------------------------------------------------------------------------------+
-; reset   ; Input  ; Info     ; Stuck at GND                                                                        ;
-; x[9..8] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-; y[8]    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+---------+--------+----------+-------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "video_driver:v1"                                                                    ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; x    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "game_fsm:controller"                                                                     ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; game_over ; Input  ; Info     ; Stuck at GND                                                                        ;
+; state     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------+
@@ -621,27 +659,28 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 158                         ;
-;     ENA SCLR          ; 35                          ;
-;     ENA SLD           ; 9                           ;
-;     SCLR              ; 78                          ;
-;     plain             ; 36                          ;
-; arriav_lcell_comb     ; 109                         ;
-;     arith             ; 74                          ;
-;         1 data inputs ; 74                          ;
-;     normal            ; 35                          ;
+; arriav_ff             ; 95                          ;
+;     ENA               ; 1                           ;
+;     ENA SCLR          ; 37                          ;
+;     SCLR              ; 23                          ;
+;     SLD               ; 3                           ;
+;     plain             ; 31                          ;
+; arriav_lcell_comb     ; 106                         ;
+;     arith             ; 57                          ;
+;         1 data inputs ; 57                          ;
+;     normal            ; 49                          ;
 ;         0 data inputs ; 2                           ;
-;         1 data inputs ; 4                           ;
-;         2 data inputs ; 3                           ;
-;         3 data inputs ; 4                           ;
-;         4 data inputs ; 6                           ;
-;         5 data inputs ; 8                           ;
-;         6 data inputs ; 8                           ;
+;         1 data inputs ; 1                           ;
+;         2 data inputs ; 17                          ;
+;         3 data inputs ; 3                           ;
+;         4 data inputs ; 10                          ;
+;         5 data inputs ; 10                          ;
+;         6 data inputs ; 6                           ;
 ; boundary_port         ; 96                          ;
 ; generic_pll           ; 1                           ;
 ;                       ;                             ;
 ; Max LUT depth         ; 3.00                        ;
-; Average LUT depth     ; 1.26                        ;
+; Average LUT depth     ; 1.68                        ;
 +-----------------------+-----------------------------+
 
 
@@ -660,7 +699,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 17.0.0 Build 595 04/25/2017 SJ Lite Edition
-    Info: Processing started: Thu Dec 03 13:38:27 2026
+    Info: Processing started: Thu Dec 03 16:29:13 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE1_SoC -c DE1_SoC
 Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file video_driver.sv
@@ -673,8 +712,21 @@ Info (12021): Found 1 design units, including 1 entities, in source file clock25
     Info (12023): Found entity 1: CLOCK25_PLL File: C:/Users/balac/Projects/EE371/labs/ee371/final/CLOCK25_PLL.v Line: 8
 Info (12021): Found 1 design units, including 1 entities, in source file clock25_pll/clock25_pll_0002.v
     Info (12023): Found entity 1: CLOCK25_PLL_0002 File: C:/Users/balac/Projects/EE371/labs/ee371/final/CLOCK25_PLL/CLOCK25_PLL_0002.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file series_ff.sv
+    Info (12023): Found entity 1: series_ff File: C:/Users/balac/Projects/EE371/labs/ee371/final/series_ff.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file user_input.sv
+    Info (12023): Found entity 1: user_input File: C:/Users/balac/Projects/EE371/labs/ee371/final/user_input.sv Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file user_input_tb.sv
+    Info (12023): Found entity 1: user_input_tb File: C:/Users/balac/Projects/EE371/labs/ee371/final/user_input_tb.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file game_fsm.sv
+    Info (12023): Found entity 1: game_fsm File: C:/Users/balac/Projects/EE371/labs/ee371/final/game_fsm.sv Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file game_fsm_tb.sv
+    Info (12023): Found entity 1: game_fsm_tb File: C:/Users/balac/Projects/EE371/labs/ee371/final/game_fsm_tb.sv Line: 1
 Info (12127): Elaborating entity "DE1_SoC" for the top level hierarchy
-Info (12128): Elaborating entity "video_driver" for hierarchy "video_driver:v1" File: C:/Users/balac/Projects/EE371/labs/ee371/final/DE1_SoC.sv Line: 26
+Info (12128): Elaborating entity "series_ff" for hierarchy "series_ff:sync_key" File: C:/Users/balac/Projects/EE371/labs/ee371/final/DE1_SoC.sv Line: 31
+Info (12128): Elaborating entity "user_input" for hierarchy "user_input:debounce" File: C:/Users/balac/Projects/EE371/labs/ee371/final/DE1_SoC.sv Line: 33
+Info (12128): Elaborating entity "game_fsm" for hierarchy "game_fsm:controller" File: C:/Users/balac/Projects/EE371/labs/ee371/final/DE1_SoC.sv Line: 35
+Info (12128): Elaborating entity "video_driver" for hierarchy "video_driver:v1" File: C:/Users/balac/Projects/EE371/labs/ee371/final/DE1_SoC.sv Line: 40
 Info (12128): Elaborating entity "CLOCK25_PLL" for hierarchy "video_driver:v1|CLOCK25_PLL:c25_gen" File: C:/Users/balac/Projects/EE371/labs/ee371/final/video_driver.sv Line: 47
 Info (12128): Elaborating entity "CLOCK25_PLL_0002" for hierarchy "video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst" File: C:/Users/balac/Projects/EE371/labs/ee371/final/CLOCK25_PLL.v Line: 20
 Info (12128): Elaborating entity "altera_pll" for hierarchy "video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst|altera_pll:altera_pll_i" File: C:/Users/balac/Projects/EE371/labs/ee371/final/CLOCK25_PLL/CLOCK25_PLL_0002.v Line: 85
@@ -743,22 +795,20 @@ Info (12133): Instantiated megafunction "video_driver:v1|CLOCK25_PLL:c25_gen|CLO
     Info (12134): Parameter "pll_subtype" = "General"
 Info (12128): Elaborating entity "altera_up_avalon_video_vga_timing" for hierarchy "video_driver:v1|altera_up_avalon_video_vga_timing:video" File: C:/Users/balac/Projects/EE371/labs/ee371/final/video_driver.sv Line: 147
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 3 registers lost all their fanouts during netlist optimizations.
+Info (17049): 6 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file C:/Users/balac/Projects/EE371/labs/ee371/final/output_files/DE1_SoC.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
-    Info (16011): Adding 5 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Warning: RST port on the PLL is not properly connected on instance video_driver:v1|CLOCK25_PLL:c25_gen|CLOCK25_PLL_0002:clock25_pll_inst|altera_pll:altera_pll_i|general[0].gpll. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: c:/intelfpga_lite/17.0/quartus/libraries/megafunctions/altera_pll.v Line: 749
-    Info: Must be connected
-Info (21057): Implemented 278 device resources after synthesis - the final resource count might be different
+    Info (16011): Adding 7 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 225 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 81 output pins
-    Info (21061): Implemented 181 logic cells
+    Info (21061): Implemented 128 logic cells
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4884 megabytes
-    Info: Processing ended: Thu Dec 03 13:38:40 2026
-    Info: Elapsed time: 00:00:13
-    Info: Total CPU time (on all processors): 00:00:23
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4879 megabytes
+    Info: Processing ended: Thu Dec 03 16:29:24 2026
+    Info: Elapsed time: 00:00:11
+    Info: Total CPU time (on all processors): 00:00:19
 
 
 +------------------------------------------+
