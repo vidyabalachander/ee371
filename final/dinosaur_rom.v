@@ -42,9 +42,9 @@ module dinosaur_rom (
 	clock,
 	q);
 
-	input	[3:0]  address;
+	input	[4:0]  address;
 	input	  clock;
-	output	[15:0]  q;
+	output	[31:0]  q;
 `ifndef ALTERA_RESERVED_QIS
 // synopsys translate_off
 `endif
@@ -53,8 +53,8 @@ module dinosaur_rom (
 // synopsys translate_on
 `endif
 
-	wire [15:0] sub_wire0;
-	wire [15:0] q = sub_wire0[15:0];
+	wire [31:0] sub_wire0;
+	wire [31:0] q = sub_wire0[31:0];
 
 	altsyncram	altsyncram_component (
 				.address_a (address),
@@ -88,13 +88,13 @@ module dinosaur_rom (
 		altsyncram_component.intended_device_family = "Cyclone V",
 		altsyncram_component.lpm_hint = "ENABLE_RUNTIME_MOD=NO",
 		altsyncram_component.lpm_type = "altsyncram",
-		altsyncram_component.numwords_a = 16,
+		altsyncram_component.numwords_a = 32,
 		altsyncram_component.operation_mode = "ROM",
 		altsyncram_component.outdata_aclr_a = "NONE",
 		altsyncram_component.outdata_reg_a = "UNREGISTERED",
 		altsyncram_component.ram_block_type = "M10K",
-		altsyncram_component.widthad_a = 4,
-		altsyncram_component.width_a = 16,
+		altsyncram_component.widthad_a = 5,
+		altsyncram_component.width_a = 32,
 		altsyncram_component.width_byteena_a = 1;
 
 

@@ -1,0 +1,3 @@
+module game_speed (parameter int CLOCK_HZ = 50_000_000, parameter int FPS = 60, para);
+
+endmodule //game_speed

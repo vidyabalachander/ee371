@@ -1,0 +1,41 @@
+module renderer #(parameter int SPRITE_W = 16, parameter int SPRITE_H = 16,
+    parameter int ADDRESS_BIT_WIDTH = $clog2(SPRITE_W)) 
+    (clk, vga_x, vga_y, anchor_x, anchor_y, rom_addr, rom_data, pixel_on);
+
+    input logic clk;
+    input logic [9:0] vga_x;
+    input logic signed [10:0] anchor_x;
+    input logic [8:0] vga_y, anchor_y;
+    output logic [ADDRESS_BIT_WIDTH-1:0] rom_addr;
+    input logic [SPRITE_W - 1:0] rom_data;
+    output logic pixel_on;
+
+    localparam int DATA_BIT_W = $clog2(SPRITE_W);
+
+    logic signed [10:0] extended_vga_x, right_edge;
+    assign extended_vga_x = {1'b0, vga_x};
+    assign right_edge = anchor_x + SPRITE_W[10:0]; 
+    logic [8:0] top_edge;
+    assign top_edge = anchor_y - SPRITE_H + 1'b1;
+
+    logic is_sprite;
+    // true if the current vga_x and vga_y coords are pointing at a pixel part of the sprite
+    assign is_sprite = (extended_vga_x >= anchor_x) && (extended_vga_x < right_edge) &&
+        (vga_y <= anchor_y) && (vga_y >= top_edge);
+
+    logic [DATA_BIT_W-1:0] x_offset;
+    assign x_offset = extended_vga_x - anchor_x;
+    logic [ADDRESS_BIT_WIDTH-1:0] y_offset;
+    assign y_offset = vga_y - top_edge;
+    assign rom_addr = y_offset;
+
+    logic assign_pixel;
+    logic [DATA_BIT_W-1:0] index_in_rom_data;
+
+    always_ff @(posedge clk) begin
+        assign_pixel <= is_sprite;
+        index_in_rom_data <= (SPRITE_W - 1) - x_offset;
+    end
+
+    assign pixel_on = assign_pixel && rom_data[index_in_rom_data];
+endmodule

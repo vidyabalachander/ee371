@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "Cyclone V"
 set_global_assignment -name DEVICE 5CSEMA5F31C6
-set_global_assignment -name TOP_LEVEL_ENTITY dinosaur_rom
+set_global_assignment -name TOP_LEVEL_ENTITY DE1_SoC
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "THU JUL 11 11:26:45 2013"
 set_global_assignment -name LAST_QUARTUS_VERSION "17.0.0 Lite Edition"
@@ -308,11 +308,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE user_input.sv
 set_global_assignment -name SYSTEMVERILOG_FILE user_input_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE game_fsm.sv
 set_global_assignment -name SYSTEMVERILOG_FILE game_fsm_tb.sv
-set_global_assignment -name MIF_FILE dinosaur.mif
 set_global_assignment -name QIP_FILE dinosaur_rom.qip
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_CONVST
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_DIN
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ADC_DOUT
@@ -681,4 +677,22 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[6]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[7]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_SYNC_N
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_VS
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name MIF_FILE cactus1.mif
+set_global_assignment -name QIP_FILE cactus1_rom.qip
+set_global_assignment -name SYSTEMVERILOG_FILE renderer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE jumper.sv
+set_global_assignment -name SYSTEMVERILOG_FILE game_speed.sv
+set_global_assignment -name SYSTEMVERILOG_FILE obstacle_mover.sv
+set_global_assignment -name SYSTEMVERILOG_FILE collision_detector.sv
+set_global_assignment -name SYSTEMVERILOG_FILE counter.sv
+set_global_assignment -name MIF_FILE cactus2.mif
+set_global_assignment -name QIP_FILE cactus2_rom.qip
+set_global_assignment -name MIF_FILE digits.mif
+set_global_assignment -name QIP_FILE digits_rom.qip
+set_global_assignment -name SYSTEMVERILOG_FILE score_display.sv
+set_global_assignment -name MIF_FILE score.mif
+set_global_assignment -name QIP_FILE score_rom.qip
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
