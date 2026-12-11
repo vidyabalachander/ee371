@@ -1,5 +1,6 @@
 /* This module stores the four score digits. Each clock edge adds ten points to the score.
- * We carry over into hundreds and thousands.
+ * We carry over into hundreds and thousands. When the score is 999, and incr is asserted,
+ * the score resets back to 0.
  */
 module counter (clk, reset, incr, ones, tens, hundreds, thousands);
 	input logic clk, reset, incr;
@@ -18,7 +19,10 @@ module counter (clk, reset, incr, ones, tens, hundreds, thousands);
 				tens <= 4'd0;
 				if (hundreds == 4'd9) begin
 					hundreds <= 4'd0;
-					thousands <= thousands + 4'd1;
+					if (thousands == 4'd9)
+						thousands <= 4'd0;
+					else
+						thousands <= thousands + 4'd1;
 				end else 
 					hundreds <= hundreds + 4'd1;
 			end else
