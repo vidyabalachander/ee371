@@ -9,6 +9,7 @@ module game_fsm(clk, reset, user, game_over, state);
 	
 	enum logic [1:0] {home = 2'b00, play = 2'b01, done = 2'b10} ps, ns;
 	
+	//state-selection logic based on the current state
 	always_comb begin
 		ns = ps;
 		
@@ -27,6 +28,7 @@ module game_fsm(clk, reset, user, game_over, state);
 		endcase
 	end
 	
+	// sending to home state when reset is asserted
 	always_ff @(posedge clk) begin
 		if (reset)
 			ps <= home;  

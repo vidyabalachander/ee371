@@ -1,3 +1,6 @@
+/* This module is a testbench for the user_input module. We test whether a button press actually produces one
+ * pulse output. We also test reset mid-run.
+ */
 module user_input_tb();
 	logic CLOCK_50;
    logic reset;

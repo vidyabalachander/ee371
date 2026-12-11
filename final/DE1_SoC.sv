@@ -1,3 +1,7 @@
+/* Top level module for this project. SW[9] resets the game and KEY[3] is the start/jump button that 
+ * the user interacts with. This module connects player, obstacles, collision logic, and score display, and
+ * combines their pixels with the ground for VGA output
+ */
 module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 					 CLOCK_50, VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS);
 	output logic [6:0] HEX0, HEX1, HEX2, HEX3, HEX4, HEX5;
@@ -137,6 +141,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 		end	
 	end
 	
+	//Assigning hexes to keep them blank
 	assign HEX0 = '1;
 	assign HEX1 = '1;
 	assign HEX2 = '1;

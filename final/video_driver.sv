@@ -1,3 +1,7 @@
+/* This module uses VGA timing signals to generate the logic coordinates requested from the 
+ * provided altera_up_avalon_video_vga_timing module. This module centers and integer-scales the 
+ * image within 640x480 pixels by defining a 'block' size, sending RGB values inside the game area and black outside.
+ */
 module video_driver
 	#(parameter WIDTH = 640, parameter HEIGHT = 480)
 	(CLOCK_50, reset, x, y, r, g, b, VGA_R, VGA_G, VGA_B, VGA_BLANK_N, VGA_CLK, VGA_HS, VGA_SYNC_N, VGA_VS); 
@@ -18,6 +22,9 @@ module video_driver
 	localparam integer X_BLOCK = 640 / WIDTH;
 	localparam integer Y_BLOCK = 480 / HEIGHT;
 	localparam integer BLOCK = X_BLOCK < Y_BLOCK ? X_BLOCK : Y_BLOCK;
+	
+	// Center the scaled image within the 640x480 display.
+	// START is the first pixel inside the image, and STOP is the first pixel beyond it.
 	localparam integer X_SPAN = WIDTH * BLOCK;
 	localparam integer Y_SPAN = HEIGHT * BLOCK;
 	localparam integer X_START = (640 - X_SPAN) / 2;
@@ -58,6 +65,8 @@ module video_driver
 			y <= 0;
 		end else begin
 			read_enable_last <= read_enable;
+			// Advance xt once per active pixel. Inside the image, advance game x only
+			// after BLOCK numebr of screen pixels. During blanking, reset x for the next line.
 			if(read_enable) begin
 				xt <= xt + 1'b1;
 				if(xt >= X_START && xt < X_STOP) begin
@@ -107,6 +116,7 @@ module video_driver
 	
 	reg [7:0] rout, gout, bout;
 	
+	// Forward the game's RGB color inside the scaled image and draw black in the margins.
 	always @(posedge CLOCK_25) begin
 		if(xt >= X_START && xt < X_STOP && yt >= Y_START && yt < Y_STOP) begin
 			rout <= r;
@@ -119,6 +129,8 @@ module video_driver
 		end
 	end
 	
+	// The Altera module generates VGA sync and blanking. Its read_enable and
+	// end_of_active_frame outputs keep coordinates from this module aligned with the display scan.
 	altera_up_avalon_video_vga_timing video (
 		// inputs
 		.clk(CLOCK_25),

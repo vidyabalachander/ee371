@@ -1,3 +1,7 @@
+/* This module tracks the bottom of the player character and determines through state logic whether
+ * whether the character should be moving up or down at the current moment. At every tick, the character
+ * moves up or down a certain number of pixels, capped at the max height and the ground height
+ */
 module jumper #(parameter logic [8:0] GROUND_Y = 9'd299, 
 					parameter logic [8:0] MIN_Y = 9'd236)
 					(clk, reset, enable, game_tick, speed, jump, dino_y);
@@ -13,6 +17,7 @@ module jumper #(parameter logic [8:0] GROUND_Y = 9'd299,
 
 	enum logic [1:0] {ground = 2'b00, rise = 2'b01, fall = 2'b10} ps, ns;
 
+	// Next state logic to determine whether we should go up down, or stay at ground
 	always_comb begin
 		ns = ps;
 
@@ -29,7 +34,7 @@ module jumper #(parameter logic [8:0] GROUND_Y = 9'd299,
 
 			default: ns = ground;
 		endcase
-	end
+	end //always_comb
 
 	always_ff @(posedge clk) begin
 		if (reset) begin // right now enable means it's in the play mode

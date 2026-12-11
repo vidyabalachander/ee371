@@ -708,3 +708,8 @@ set_global_assignment -name MIF_FILE game_over_graphic.mif
 set_global_assignment -name QIP_FILE home_graphic_rom.qip
 set_global_assignment -name QIP_FILE game_over_graphic_rom.qip
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name SYSTEMVERILOG_FILE game_speed_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE jumper_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE renderer_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE obstacle_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE counter_tb.sv

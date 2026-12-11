@@ -1,9 +1,13 @@
+/* This module stores the four score digits. Each clock edge adds ten points to the score.
+ * We carry over into hundreds and thousands.
+ */
 module counter (clk, reset, incr, ones, tens, hundreds, thousands);
 	input logic clk, reset, incr;
 	output logic [3:0] ones, tens, hundreds, thousands;
 	
 	
 	always_ff @(posedge clk) begin
+		//reset logic synchornously sets all digits to 0
 		if (reset) begin
 			ones <= 4'd0;
 			tens <= 4'd0;
@@ -20,6 +24,6 @@ module counter (clk, reset, incr, ones, tens, hundreds, thousands);
 			end else
 				tens <= tens + 4'd1;
 		end
-	end
+	end //always_ff
 	
 endmodule // counter

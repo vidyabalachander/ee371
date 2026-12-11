@@ -10,5 +10,6 @@ module lfsr(clk, reset, seed, lfsr_o);
 			lfsr_o <= seed;
 		else
 			lfsr_o <= {lfsr_o[1:0], lfsr_o[2] ^ lfsr_o[1]};
-	end
+	end //always_ff
+	
 endmodule // lfsr

@@ -1,3 +1,6 @@
+/* This is the top-level module for the obstacles. We instantiate modules to generate, move, and render obstacles
+ * Outputs a visible pixel and a 'moved' signal when the obstacle touches the left wall
+ */
 module obstacle #(parameter GROUND_Y = 9'd300) (clk, reset, game_reset, enable, game_tick, 
 	speed, x, y, random_seed, first_offset, obstacle_pixel_on, moved);
 
@@ -15,10 +18,11 @@ module obstacle #(parameter GROUND_Y = 9'd300) (clk, reset, game_reset, enable, 
 	logic [8:0] obs_y;
 	logic signed [10:0] obs_x;
 		
+	//Instantiating the helper modules
 	obstacle_generator #(.GROUND_Y(GROUND_Y)) gen_obs (.clk, .reset, .moved,
 		.random_seed, .rom_addr, .rom_data, .obs_y);
 	
-	mover move_obstacle (.clk, .reset, .game_reset, .enable, .game_tick, .speed, .first_offset,
+	obstacle_mover move_obstacle (.clk, .reset, .game_reset, .enable, .game_tick, .speed, .first_offset,
 		.random_seed, .obstacle_x(obs_x), .moved);
 
 	renderer #(.SPRITE_W(32), .SPRITE_H(32)) 
