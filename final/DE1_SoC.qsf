@@ -713,3 +713,4 @@ set_global_assignment -name SYSTEMVERILOG_FILE jumper_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE renderer_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE obstacle_tb.sv
 set_global_assignment -name SYSTEMVERILOG_FILE counter_tb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE DE1_SoC_tb.sv
