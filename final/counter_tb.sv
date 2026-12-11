@@ -53,7 +53,21 @@ module counter_tb();
 		#(CLOCK_PERIOD/2);
 		assert (score == 16'h1000) else $fatal(1, "Thousands carry failed");
 
-		$display("PASS: counter reached %h", score); // I guess we don't have a game over or anything after thousands
+		//Incrementing to max score (9990) and testing wrap-around to 0000
+		repeat (899) @(posedge clk);
+		#(CLOCK_PERIOD/2);
+		assert (score == 16'h9990) else $fatal(1, "Expected 9990 before wrap");
+		
+		@(posedge clk);
+		#(CLOCK_PERIOD/2);
+		assert (score == 16'h0000) else $fatal(1, "Wrap from 9990 to 0000 failed");
+
+		//Verify it keeps counting normally after wrapping
+		@(posedge clk);
+		#(CLOCK_PERIOD/2);
+		assert (score == 16'h0010) else $fatal(1, "Failed to increment after wrap");
+
+		$display("PASS: counter wrapped cleanly to 0000 and resumed counting (%h)", score);
 		$finish;
 	end
 endmodule //counter_tb
