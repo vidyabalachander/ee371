@@ -1,4 +1,22 @@
 
+State Machine - |DE1_SoC|obstacle:obstacle3|mover:move_obstacle|ps
+Name ps~3 ps~2 
+ps.first 0 0 
+ps.ready 0 1 
+ps.moving 1 0 
+
+State Machine - |DE1_SoC|obstacle:obstacle2|mover:move_obstacle|ps
+Name ps~3 ps~2 
+ps.first 0 0 
+ps.ready 0 1 
+ps.moving 1 0 
+
+State Machine - |DE1_SoC|obstacle:obstacle1|mover:move_obstacle|ps
+Name ps~3 ps~2 
+ps.first 0 0 
+ps.ready 0 1 
+ps.moving 1 0 
+
 State Machine - |DE1_SoC|jumper:dino_jump|ps
 Name ps~3 ps~2 
 ps.ground 0 0 

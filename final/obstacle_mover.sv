@@ -1,21 +1,31 @@
 module mover #(parameter logic signed [10:0] X_RIGHT = 11'd700, 
 								parameter logic signed [10:0] X_LEFT = -11'd32)
-								(clk, reset, enable, game_tick, speed, obstacle_x, moved);
-	input logic clk, reset, enable, game_tick;
+								(clk, reset, game_reset, enable, game_tick, speed, first_offset, 
+								random_seed, obstacle_x, moved);
+								
+	input logic clk, reset, game_reset, enable, game_tick;
 	input logic [3:0] speed;
+	input logic signed [10:0] first_offset;
+	input logic [2:0] random_seed;
 	output logic signed [10:0] obstacle_x;
 	output logic moved;
+
+	logic [2:0] lfsr_o;
+	logic signed [10:0] random_offset;
+	lfsr random_num_0_to_7(.clk, .reset, .seed(random_seed), .lfsr_o);
+	assign random_offset = signed'({8'b0, lfsr_o}) * 11'sd9;
 			
 	logic signed [10:0] x_step;
 	assign x_step = {7'd0, speed};
 	
-	enum logic {ready = 1'b0, moving = 1'b1} ps, ns;
+	enum logic [1:0] {first = 2'b00, ready = 2'b01, moving = 2'b10} ps, ns;
 	
 	always_comb begin
 		ns = ps;
 		
 		case(ps) 
-			ready: if (enable) ns = moving;
+			first: if(enable) ns = moving;
+			ready: ns = moving;
 			moving: if (moved) ns = ready;
 			
 			default: ns = ready;
@@ -23,15 +33,15 @@ module mover #(parameter logic signed [10:0] X_RIGHT = 11'd700,
 	end
 	
 	always_ff @(posedge clk) begin
-		if (reset) begin
-			ps <= ready;
-			obstacle_x <= X_RIGHT;
+		if (game_reset) begin
+			ps <= first;
+			obstacle_x <= X_RIGHT + first_offset;
 		end else begin
 			ps <= ns;
 			
 			if (ps == ready)
-				obstacle_x <= X_RIGHT; // + some amount of random offset //
-			else if (game_tick) begin
+				obstacle_x <= X_RIGHT + random_offset;
+			else if (game_tick && enable) begin
 				if (obstacle_x > X_LEFT) 
 					obstacle_x <= obstacle_x - x_step;
 			end else

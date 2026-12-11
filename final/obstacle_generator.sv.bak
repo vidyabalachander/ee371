@@ -1,0 +1,20 @@
+module obstacle_generator (clk, reset, enable);
+
+	
+	logic [2:0] lfsr_o;
+	lfsr random_num_0_to_7(.clk, .reset, .lfsr_o);
+	
+	
+	
+	
+	// all of the obstacles
+	cactus1_rom sprite_cactus1 (.address(cactus1_addr), .clock(CLOCK_50), .q(cactus1_data));
+	
+	cactus2_rom sprite_cactus2 (.address(cactus2_addr), .clock(CLOCK_50), .q(cactus2_data));
+	
+	renderer #(.SPRITE_W(32), .SPRITE_H(32)) 
+		render_obstacle (.clk(CLOCK_50), .vga_x(x), .vga_y(y), .anchor_x(cactus2_x),
+			.anchor_y(GROUND_Y - 1), .rom_addr(cactus2_addr), .rom_data(cactus2_data), 
+			.pixel_on(cactus2_pixel_on));
+
+endmodule // obstacle_generator

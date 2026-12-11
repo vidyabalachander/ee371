@@ -1,7 +1,7 @@
 /* This module is a finite state machine for the game state. It takes clk, reset, a user
 	input signal, and a game_over signal as inputs to help determine next states. It outputs
-	the current state, state. If the reset key is pressed, the module handles it by turning
-	the state to the home state. */
+	the current state. If the reset key is pressed, the module handles it by turning the state
+	to the home state. */
 	
 module game_fsm(clk, reset, user, game_over, state);
 	input logic clk, reset, user, game_over;
@@ -20,7 +20,7 @@ module game_fsm(clk, reset, user, game_over, state);
 				if (game_over)		ns = done;
 			end
 			done: begin
-				if (user)	ns = play;
+				if (user)	ns = home;
 			end
 			
 			default: ns = ps;

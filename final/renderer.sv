@@ -6,8 +6,8 @@ module renderer #(parameter int SPRITE_W = 16, parameter int SPRITE_H = 16,
 	input logic [9:0] vga_x;
 	input logic signed [10:0] anchor_x;
 	input logic [8:0] vga_y, anchor_y;
-	output logic [ADDRESS_BIT_WIDTH-1:0] rom_addr;
 	input logic [SPRITE_W - 1:0] rom_data;
+	output logic [ADDRESS_BIT_WIDTH-1:0] rom_addr;
 	output logic pixel_on;
 
 	localparam int DATA_BIT_W = $clog2(SPRITE_W);
@@ -24,9 +24,9 @@ module renderer #(parameter int SPRITE_W = 16, parameter int SPRITE_H = 16,
 								(vga_y <= anchor_y) && (vga_y >= top_edge);
 
 	logic [DATA_BIT_W-1:0] x_offset;
-	assign x_offset = extended_vga_x - anchor_x;
+	assign x_offset = DATA_BIT_W'(extended_vga_x - anchor_x);
 	logic [ADDRESS_BIT_WIDTH-1:0] y_offset;
-	assign y_offset = vga_y - top_edge;
+	assign y_offset = ADDRESS_BIT_WIDTH'(vga_y - top_edge);
 	assign rom_addr = y_offset;
 
 	logic assign_pixel;
@@ -34,7 +34,7 @@ module renderer #(parameter int SPRITE_W = 16, parameter int SPRITE_H = 16,
 
 	always_ff @(posedge clk) begin
 		assign_pixel <= is_sprite;
-		index_in_rom_data <= (SPRITE_W - 1) - x_offset;
+		index_in_rom_data <= DATA_BIT_W'((SPRITE_W - 1) - x_offset);
 	end
 
 	assign pixel_on = assign_pixel && rom_data[index_in_rom_data];
