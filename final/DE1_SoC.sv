@@ -139,7 +139,7 @@ module DE1_SoC (HEX0, HEX1, HEX2, HEX3, HEX4, HEX5, KEY, LEDR, SW,
 			g <= 8'h00;
 			b <= 8'h00;		
 		end	
-	end
+	end // always_ff
 	
 	//Assigning hexes to keep them blank
 	assign HEX0 = '1;
