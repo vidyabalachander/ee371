@@ -1,6 +1,7 @@
 /* This module tracks the bottom of the player character and determines through state logic whether
- * whether the character should be moving up or down at the current moment. At every tick, the character
- * moves up or down a certain number of pixels, capped at the max height and the ground height
+ * the character should be moving up or down at the current moment. At every tick, the character
+ * moves up or down a number of pixels correlated to the game speed, capped at the max height and the 
+ * ground height
  */
 module jumper #(parameter logic [8:0] GROUND_Y = 9'd299, 
 					parameter logic [8:0] MIN_Y = 9'd236)
