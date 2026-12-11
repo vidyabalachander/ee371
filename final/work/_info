@@ -1,0 +1,822 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/abirl/ee_371/ee371/ee371/final
+valtera_up_avalon_video_vga_timing
+Z1 !s110 1797029664
+!i10b 1
+!s100 nR<1YBn5J>@m80kU@eFH71
+IV[@lm5C_KVK461Z@giGUC3
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z3 w1796335001
+8./altera_up_avalon_video_vga_timing.v
+F./altera_up_avalon_video_vga_timing.v
+L0 47
+Z4 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z5 !s108 1797029663.000000
+Z6 !s107 ./score_rom_bb.v|./score_rom.v|./ptero_rom.v|./home_graphic_rom.v|./game_over_graphic_rom_bb.v|./game_over_graphic_rom.v|./dinosaur_rom_bb.v|./dinosaur_rom.v|./digits_rom.v|./cactus6_rom.v|./cactus5_rom.v|./cactus4_rom.v|./cactus3_rom.v|./cactus2_rom.v|./cactus1_rom.v|./altera_up_avalon_video_vga_timing.v|./CLOCK25_PLL.v|
+Z7 !s90 -reportprogress|300|./CLOCK25_PLL.v|./altera_up_avalon_video_vga_timing.v|./cactus1_rom.v|./cactus2_rom.v|./cactus3_rom.v|./cactus4_rom.v|./cactus5_rom.v|./cactus6_rom.v|./digits_rom.v|./dinosaur_rom.v|./dinosaur_rom_bb.v|./game_over_graphic_rom.v|./game_over_graphic_rom_bb.v|./home_graphic_rom.v|./ptero_rom.v|./score_rom.v|./score_rom_bb.v|
+!i113 1
+Z8 tCvgOpt 0
+vcactus1_rom
+R1
+!i10b 1
+!s100 3f^]ZJI@8:_QRoKSES04B1
+I[7<c1eH]lSCbM]R]3FG;h3
+R2
+R0
+Z9 w1797006202
+8./cactus1_rom.v
+F./cactus1_rom.v
+Z10 L0 40
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcactus2_rom
+R1
+!i10b 1
+!s100 Xj<og<:TLY7a^R>TzE7]T3
+IKjIkSimBJofXh72n?P7bP2
+R2
+R0
+Z11 w1796955315
+8./cactus2_rom.v
+F./cactus2_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcactus3_rom
+R1
+!i10b 1
+!s100 IIXA:E21bRO;5bCBV_F>@2
+IWF6_N^kJW]>H_`an@d:A_0
+R2
+R0
+R9
+8./cactus3_rom.v
+F./cactus3_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcactus4_rom
+R1
+!i10b 1
+!s100 _b@18Y9@Sj@]4QBjf161V2
+I7@DA<]CUi`KiI6z9HdHYn0
+R2
+R0
+R9
+8./cactus4_rom.v
+F./cactus4_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcactus5_rom
+R1
+!i10b 1
+!s100 MdAh0`mQ_hjDnF8W6:XnH0
+IAGk0S9b]7>MmHc5RAPTc>1
+R2
+R0
+R9
+8./cactus5_rom.v
+F./cactus5_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vcactus6_rom
+R1
+!i10b 1
+!s100 1K3C8hhzfZ^QF;`=I?mfL3
+IQP;:?4CiMZNbN2zT62Z?73
+R2
+R0
+R9
+8./cactus6_rom.v
+F./cactus6_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vCLOCK25_PLL
+R1
+!i10b 1
+!s100 HmQDfcBn2^JHBH>QKWMV_0
+IPAJE>a1lB@Te=KB8n4?oY1
+R2
+R0
+R3
+8./CLOCK25_PLL.v
+F./CLOCK25_PLL.v
+L0 8
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+n@c@l@o@c@k25_@p@l@l
+vcollision_detector
+Z12 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z13 !s110 1797029663
+!i10b 1
+!s100 AF;KeS[>7c7MG3[Yj^0941
+I:izBXX4oWY^b4Ej]W2[VA1
+R2
+!s105 collision_detector_sv_unit
+S1
+R0
+w1797019990
+8./collision_detector.sv
+F./collision_detector.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+Z14 !s107 ./video_driver.sv|./user_input_tb.sv|./user_input.sv|./series_ff.sv|./score_display.sv|./renderer_tb.sv|./renderer.sv|./obstacle_tb.sv|./obstacle_mover.sv|./obstacle_generator.sv|./obstacle.sv|./lfsr.sv|./jumper_tb.sv|./jumper.sv|./game_speed_tb.sv|./game_speed.sv|./game_fsm_tb.sv|./game_fsm.sv|./counter_tb.sv|./counter.sv|./collision_detector.sv|./DE1_SoC_tb.sv|./DE1_SoC.sv|
+Z15 !s90 -reportprogress|300|./DE1_SoC.sv|./DE1_SoC_tb.sv|./collision_detector.sv|./counter.sv|./counter_tb.sv|./game_fsm.sv|./game_fsm_tb.sv|./game_speed.sv|./game_speed_tb.sv|./jumper.sv|./jumper_tb.sv|./lfsr.sv|./obstacle.sv|./obstacle_generator.sv|./obstacle_mover.sv|./obstacle_tb.sv|./renderer.sv|./renderer_tb.sv|./score_display.sv|./series_ff.sv|./user_input.sv|./user_input_tb.sv|./video_driver.sv|
+!i113 1
+R8
+vcounter
+R12
+R13
+!i10b 1
+!s100 =L_fg>IfJ`S0ch@ZR1EnZ0
+ImhGF]3>HMl8fz>7jo3bzH3
+R2
+!s105 counter_sv_unit
+S1
+R0
+w1797020601
+8./counter.sv
+F./counter.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vcounter_tb
+R12
+R13
+!i10b 1
+!s100 4aEIkjgC`EbA;O@IVFhGc2
+IglH4ji<:=h_34BKVIMzE?0
+R2
+!s105 counter_tb_sv_unit
+S1
+R0
+w1797028950
+8./counter_tb.sv
+F./counter_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vDE1_SoC
+R12
+R13
+!i10b 1
+!s100 RG7PGiITMZIB4zF15=jm@0
+IOEVS3:4kzLZVJ2l3Ti]WY2
+R2
+!s105 DE1_SoC_sv_unit
+S1
+R0
+w1797021351
+8./DE1_SoC.sv
+F./DE1_SoC.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+n@d@e1_@so@c
+vDE1_SoC_tb
+R12
+R13
+!i10b 1
+!s100 M8gbNSQBileLzS3bD0::k2
+IC`ne[Y`@COI6`B1fYI5YM2
+R2
+!s105 DE1_SoC_tb_sv_unit
+S1
+R0
+w1797029297
+8./DE1_SoC_tb.sv
+F./DE1_SoC_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+n@d@e1_@so@c_tb
+vdigits_rom
+R1
+!i10b 1
+!s100 KAQ0eTnTl?<=gV?2JoA:L1
+IA>@d6G@14n;]NKPHX>QkR1
+R2
+R0
+R11
+8./digits_rom.v
+F./digits_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vdinosaur_rom
+R1
+!i10b 1
+!s100 Ij_?O4dT_??::cDS[G@JR1
+IWHlTT4QKT<N:bU1JI4DZf0
+R2
+R0
+R9
+8./dinosaur_rom_bb.v
+F./dinosaur_rom_bb.v
+Z16 L0 35
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vgame_fsm
+R12
+R13
+!i10b 1
+!s100 l08;N3>F9mm?4Yh[]1o_O1
+IkHh:LZ=Wa>aQ=O9EDYkM_0
+R2
+!s105 game_fsm_sv_unit
+S1
+R0
+w1797017867
+8./game_fsm.sv
+F./game_fsm.sv
+L0 6
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vgame_fsm_tb
+R12
+R13
+!i10b 1
+!s100 ]K1JHdYOIMl5m65]5A:?D2
+IZY3b=7ARhMkJm:oR1da]11
+R2
+!s105 game_fsm_tb_sv_unit
+S1
+R0
+w1797026062
+8./game_fsm_tb.sv
+F./game_fsm_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vgame_over_graphic_rom
+R1
+!i10b 1
+!s100 bTR<9XKWlVLC^3WMgIGf93
+INeabERZZ]LE5]jP>8z?Cm2
+R2
+R0
+R9
+8./game_over_graphic_rom_bb.v
+F./game_over_graphic_rom_bb.v
+R16
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vgame_speed
+R12
+R13
+!i10b 1
+!s100 J31jT1W7`?[LaOIRco_gD2
+I>>Q_LDCK:8Mf=K02MhkMm3
+R2
+!s105 game_speed_sv_unit
+S1
+R0
+w1797018591
+8./game_speed.sv
+F./game_speed.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vgame_speed_tb
+R12
+R13
+!i10b 1
+!s100 2zNVjcJ[>k>d=QiB=i;`H1
+I<n:Zd];z_7XbzeeX6A5:g3
+R2
+!s105 game_speed_tb_sv_unit
+S1
+R0
+w1797027107
+8./game_speed_tb.sv
+F./game_speed_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vhome_graphic_rom
+R1
+!i10b 1
+!s100 ^I1zDG9B:f]Hk]Y5?1CH51
+IDPSHSBoEjG?TPg:^Q_o[X0
+R2
+R0
+R9
+8./home_graphic_rom.v
+F./home_graphic_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vjumper
+R12
+R13
+!i10b 1
+!s100 nWO7?G[>jaEP18W>K==GK2
+IW0fc^Uk7n^gXYl94Uf=VQ0
+R2
+!s105 jumper_sv_unit
+S1
+R0
+w1797018802
+8./jumper.sv
+F./jumper.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vjumper_tb
+R12
+R13
+!i10b 1
+!s100 MLlA_W=6KPIdinLGhBE=f3
+Ile[WY]3J^Z6U^91BakX[c1
+R2
+!s105 jumper_tb_sv_unit
+S1
+R0
+w1797027727
+8./jumper_tb.sv
+F./jumper_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vlfsr
+R12
+R13
+!i10b 1
+!s100 ie0b>jeM=`f:CDI];i;YO0
+Iha`QgPF1f[k3`Q6ZR[DPM2
+R2
+!s105 lfsr_sv_unit
+S1
+R0
+w1797020446
+8./lfsr.sv
+F./lfsr.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vobstacle
+R12
+R13
+!i10b 1
+!s100 _AXH5AD^C=e47@4:o16PR3
+IY_QMOzHLJc8?ITdHV8eoN0
+R2
+!s105 obstacle_sv_unit
+S1
+R0
+w1797020146
+8./obstacle.sv
+F./obstacle.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vobstacle_generator
+R12
+R13
+!i10b 1
+!s100 4DM9PARHUcF;gG[cCHm@30
+IY9>?Q0O5JoN?iRoFHfdQz3
+R2
+!s105 obstacle_generator_sv_unit
+S1
+R0
+R9
+8./obstacle_generator.sv
+F./obstacle_generator.sv
+L0 6
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vobstacle_mover
+R12
+R13
+!i10b 1
+!s100 nbZhX`hB>^FH[MNP1I>[[1
+I=maH1?;8Nn[GAH8Ll=K>51
+R2
+!s105 obstacle_mover_sv_unit
+S1
+R0
+w1797020410
+8./obstacle_mover.sv
+F./obstacle_mover.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vobstacle_tb
+R12
+R13
+!i10b 1
+!s100 bRN:FF_l1SfmU@6WelPmY1
+IEa26kXKY68]Tj]4WSf]PX3
+R2
+!s105 obstacle_tb_sv_unit
+S1
+R0
+w1797028657
+8./obstacle_tb.sv
+F./obstacle_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vptero_rom
+R1
+!i10b 1
+!s100 VLK>So]cVVc4[hI`IPFda3
+IkQ5aX@CiBV2CIEKoFcHmL1
+R2
+R0
+R9
+8./ptero_rom.v
+F./ptero_rom.v
+R10
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vrenderer
+R12
+R13
+!i10b 1
+!s100 3cY6JgT>mbmfE:]]kJIc83
+In7_A0d?K[K_UmIP57_Y[H1
+R2
+!s105 renderer_sv_unit
+S1
+R0
+w1797019861
+8./renderer.sv
+F./renderer.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vrenderer_tb
+R12
+R13
+!i10b 1
+!s100 U91g_QRz1kDN8XfGY_Oeo3
+IgEn>8iH?z94R1lf5SR9@a1
+R2
+!s105 renderer_tb_sv_unit
+S1
+R0
+w1797028162
+8./renderer_tb.sv
+F./renderer_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vscore_display
+R12
+R13
+!i10b 1
+!s100 >DDSBdVhm;zF9g>7G<I_<3
+I]A9RUBX]mKIcAjE:B]`7f1
+R2
+!s105 score_display_sv_unit
+S1
+R0
+w1797020897
+8./score_display.sv
+F./score_display.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vscore_rom
+R1
+!i10b 1
+!s100 ?O2XG6PfYC[Ke3=`fIgKI0
+InW<LSPoY?aCBPEz<m6O4L0
+R2
+R0
+w1796955316
+8./score_rom_bb.v
+F./score_rom_bb.v
+R16
+R4
+r1
+!s85 0
+31
+R5
+R6
+R7
+!i113 1
+R8
+vseries_ff
+R12
+R13
+!i10b 1
+!s100 [>dUe3^KJijjdn[[nL5YK0
+IZIk;L4G0QcF<D9mn2YXQZ1
+R2
+!s105 series_ff_sv_unit
+S1
+R0
+Z17 w1796852907
+8./series_ff.sv
+F./series_ff.sv
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vuser_input
+R12
+R13
+!i10b 1
+!s100 O[Kf94ZMH<jBUazZbdZBg2
+IgDaiZ[`1_E[WaZ_ZjlPFj0
+R2
+!s105 user_input_sv_unit
+S1
+R0
+R17
+8./user_input.sv
+F./user_input.sv
+L0 7
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vuser_input_tb
+R12
+R13
+!i10b 1
+!s100 9S[ZLj^N<0<U4@L73d9Lk2
+IT4je6D<1PG5S_;B;oVQ`B0
+R2
+!s105 user_input_tb_sv_unit
+S1
+R0
+w1797028770
+8./user_input_tb.sv
+F./user_input_tb.sv
+L0 4
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
+vvideo_driver
+R12
+R13
+!i10b 1
+!s100 JIQRmjcUg>F7ni3?f;KVV2
+I4A?4YWDWkOA^S:<7GGmWW0
+R2
+!s105 video_driver_sv_unit
+S1
+R0
+w1797021216
+8./video_driver.sv
+F./video_driver.sv
+L0 5
+R4
+r1
+!s85 0
+31
+R5
+R14
+R15
+!i113 1
+R8
