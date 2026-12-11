@@ -1,5 +1,5 @@
 /* This module generates a random obstacle from 8 options using an LFSR. There are different 62
-	types of cacti which spawn on the ground and pterodactyls at flying in the sky. Using a linear
+	types of cacti which spawn on the ground and pterodactyls are flying in the sky. Using a linear
 	right shift register, or LFSR, a random number is sampled on every reset or moved signal. When 
 	the random number changes, new obstacle data and a new obstacle_y coordinate is outputted. 
 	Inputs are clk, reset, the moved signal, and the 5 bit rom address. */
