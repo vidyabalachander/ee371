@@ -26,7 +26,7 @@ module game_speed #(parameter int CLOCK_HZ = 50_000_000, parameter int FPS = 60,
          small_tick <= small_tick + 20'b1;
          game_tick <= 1'b0;
       end
-   end
+   end // always_ff
 
 	//measuring time in between speed increases in game ticks
    localparam int ticks_to_incr_speed = FPS * SPEED_INCREMENT_SEC;
@@ -48,6 +48,6 @@ module game_speed #(parameter int CLOCK_HZ = 50_000_000, parameter int FPS = 60,
             end
          end
       end
-   end
+   end // always_ff
 
 endmodule //game_speed
