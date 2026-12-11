@@ -30,14 +30,14 @@ module user_input (clk, reset, B, P);
 				
 				default: ns = ps;
          endcase
-	end
+	end // always_comb
 	
 	always_ff @(posedge clk) begin
 		if (reset)
 			ps <= none;
 		else
 			ps <= ns;
-	end
+	end // always_ff
 	
 	assign P = (ps == pressed);
 	 
